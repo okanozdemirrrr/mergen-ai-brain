@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  mergen-api:
+    build: .
+    container_name: mergen-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - mergen-network
+
+networks:
+  mergen-network:
+    driver: bridge
